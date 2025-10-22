@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeakStream - Real-Time Crypto Monitor</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>💧 LeakStream</h1>
+                <p class="tagline">Real-Time Cryptocurrency Transaction Monitor</p>
+            </div>
+            <div class="connection-status">
+                <span id="connectionStatus" class="status-indicator disconnected">Connecting...</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar - Crypto Stats -->
+            <aside class="sidebar">
+                <h2>Cryptocurrencies</h2>
+                <div id="cryptoList" class="crypto-list">
+                    <!-- Crypto items will be dynamically inserted -->
+                </div>
+
+                <div class="global-stats">
+                    <h3>Global Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Transactions:</span>
+                        <span id="totalTransactions" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Volume (USD):</span>
+                        <span id="totalVolume" class="stat-value">$0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Active Cryptos:</span>
+                        <span id="activeCryptos" class="stat-value">7</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Map Container -->
+            <div class="map-container">
+                <div id="map"></div>
+
+                <!-- Transaction Feed Overlay -->
+                <div class="transaction-feed">
+                    <h3>Latest Transactions</h3>
+                    <div id="transactionList" class="transaction-list">
+                        <!-- Recent transactions will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Monitoring: XRP • XLM • XDC • HBAR • Flare • SOLO • Bitcoin</p>
+            <p class="disclaimer">Data visualization for educational purposes</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
