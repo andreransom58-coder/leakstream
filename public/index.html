@@ -5,69 +5,107 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LeakStream - Real-Time Crypto Monitor</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-polylinedecorator@1.6.0/dist/leaflet.polylineDecorator.css" />
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo">
-                <h1>💧 LeakStream</h1>
-                <p class="tagline">Real-Time Cryptocurrency Transaction Monitor</p>
+    <!-- Fullscreen Map -->
+    <div id="map"></div>
+
+    <!-- Top Bar with Logo and Crypto Selector -->
+    <div class="top-bar">
+        <div class="logo">
+            <span class="logo-icon">💧</span>
+            <span class="logo-text">LeakStream</span>
+        </div>
+
+        <!-- Crypto Selector Tabs -->
+        <div class="crypto-tabs">
+            <button class="crypto-tab active" data-crypto="ALL">
+                <span class="tab-label">ALL</span>
+            </button>
+            <button class="crypto-tab" data-crypto="BTC" data-color="#F7931A">
+                <span class="tab-label">BTC</span>
+            </button>
+            <button class="crypto-tab" data-crypto="XRP" data-color="#23292F">
+                <span class="tab-label">XRP</span>
+            </button>
+            <button class="crypto-tab" data-crypto="XLM" data-color="#14B6E7">
+                <span class="tab-label">XLM</span>
+            </button>
+            <button class="crypto-tab" data-crypto="XDC" data-color="#6FAFE6">
+                <span class="tab-label">XDC</span>
+            </button>
+            <button class="crypto-tab" data-crypto="HBAR" data-color="#222222">
+                <span class="tab-label">HBAR</span>
+            </button>
+            <button class="crypto-tab" data-crypto="FLR" data-color="#E84142">
+                <span class="tab-label">FLR</span>
+            </button>
+            <button class="crypto-tab" data-crypto="SOLO" data-color="#4A5568">
+                <span class="tab-label">SOLO</span>
+            </button>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="connection-status">
+            <span id="connectionStatus" class="status-dot"></span>
+        </div>
+    </div>
+
+    <!-- Statistics Panel (Collapsible) -->
+    <div class="stats-panel" id="statsPanel">
+        <button class="stats-toggle" id="statsToggle">
+            <span class="toggle-icon">📊</span>
+        </button>
+        <div class="stats-content" id="statsContent">
+            <div class="stats-header">
+                <h3>Live Statistics</h3>
             </div>
-            <div class="connection-status">
-                <span id="connectionStatus" class="status-indicator disconnected">Connecting...</span>
+            <div class="stats-grid" id="statsGrid">
+                <!-- Stats will be dynamically inserted -->
             </div>
-        </header>
-
-        <!-- Main Content -->
-        <div class="main-content">
-            <!-- Left Sidebar - Crypto Stats -->
-            <aside class="sidebar">
-                <h2>Cryptocurrencies</h2>
-                <div id="cryptoList" class="crypto-list">
-                    <!-- Crypto items will be dynamically inserted -->
+            <div class="global-stats">
+                <div class="global-stat">
+                    <span class="global-stat-label">Total Transactions</span>
+                    <span class="global-stat-value" id="totalTransactions">0</span>
                 </div>
-
-                <div class="global-stats">
-                    <h3>Global Statistics</h3>
-                    <div class="stat-item">
-                        <span class="stat-label">Total Transactions:</span>
-                        <span id="totalTransactions" class="stat-value">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Total Volume (USD):</span>
-                        <span id="totalVolume" class="stat-value">$0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Active Cryptos:</span>
-                        <span id="activeCryptos" class="stat-value">7</span>
-                    </div>
-                </div>
-            </aside>
-
-            <!-- Map Container -->
-            <div class="map-container">
-                <div id="map"></div>
-
-                <!-- Transaction Feed Overlay -->
-                <div class="transaction-feed">
-                    <h3>Latest Transactions</h3>
-                    <div id="transactionList" class="transaction-list">
-                        <!-- Recent transactions will appear here -->
-                    </div>
+                <div class="global-stat">
+                    <span class="global-stat-label">Total Volume</span>
+                    <span class="global-stat-value" id="totalVolume">$0</span>
                 </div>
             </div>
         </div>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <p>Monitoring: XRP • XLM • XDC • HBAR • Flare • SOLO • Bitcoin</p>
-            <p class="disclaimer">Data visualization for educational purposes</p>
-        </footer>
     </div>
 
+    <!-- Recent Transactions Overlay -->
+    <div class="transactions-overlay" id="transactionsOverlay">
+        <button class="transactions-toggle" id="transactionsToggle">
+            <span class="toggle-icon">📋</span>
+        </button>
+        <div class="transactions-content" id="transactionsContent">
+            <div class="transactions-header">
+                <h3>Recent Transactions</h3>
+            </div>
+            <div class="transactions-list" id="transactionsList">
+                <!-- Transactions will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings/Info Overlay (Bottom Right) -->
+    <div class="info-panel">
+        <div class="info-item">
+            <span class="info-label">Monitoring:</span>
+            <span class="info-value">7 Cryptocurrencies</span>
+        </div>
+    </div>
+
+    <!-- Floating Transaction Amounts (rendered dynamically) -->
+    <div id="floatingAmounts"></div>
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-polylinedecorator@1.6.0/dist/leaflet.polylineDecorator.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
